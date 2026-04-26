@@ -1,68 +1,129 @@
-# Krist Fashion Store
+# KRIST - Fashion Ecommerce
 
-Krist Fashion Store is a full-stack fashion e-commerce project built with React, Redux Toolkit, Vite, Express, MongoDB, and Mongoose. It includes a customer storefront, authentication, cart and checkout flow, order history, and an admin dashboard for product and user management.
+Full-stack fashion ecommerce application with a customer storefront and admin dashboard.
 
-## Highlights
+## Project Description
 
-- Product browsing with search, filters, sorting, and category navigation
-- Product details with image gallery, reviews, and wishlist/cart actions
-- Authentication and profile management
-- Cart, checkout, and order history
-- Admin dashboard for products, banners, orders, and users
+KRIST is a modern MERN-style ecommerce project where users can browse products, manage wishlist and cart, place orders, and track order history. It also includes an admin panel for managing products, banners, users, and order status.
+
+## Key Features
+
+- Customer authentication (register/login/profile)
+- Product listing with search, filters, sorting, and pagination
+- Product details with reviews and related products
+- Cart and wishlist management
+- Checkout and order history
+- Admin dashboard for:
+  - Product CRUD
+  - Banner management
+  - User management
+  - Order management
+- Rate limiting on auth routes for basic brute-force protection
 
 ## Tech Stack
 
-- Frontend: React, Redux Toolkit, Vite, Axios, Tailwind CSS
+- Frontend: React, Vite, Redux Toolkit, React Router, Axios, Tailwind CSS
 - Backend: Node.js, Express.js
-- Database: MongoDB with Mongoose
-- Auth: JWT and bcrypt
+- Database: MongoDB + Mongoose
+- Auth/Security: JWT, bcryptjs
 
-## Local Setup
+## Folder Structure
 
-1. Install frontend dependencies:
+```text
+.
+|- src/                  # frontend source
+|- public/               # frontend static assets
+|- backend/
+|  |- controllers/
+|  |- models/
+|  |- routes/
+|  |- middleware/
+|  |- config/
+|  |- data/
+|  |- scripts/
+|- README.md
+```
 
-   ```bash
-   npm install
-   ```
+## Environment Variables
 
-2. Install backend dependencies:
+Create these files before running locally.
 
-   ```bash
-   cd backend
-   npm install
-   ```
+Frontend `.env`
 
-3. Create environment files:
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
 
-   Frontend `.env`
+Backend `backend/.env`
 
-   ```bash
-   VITE_API_BASE_URL=http://localhost:5000/api
-   ```
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRE=7d
+FRONTEND_URLS=http://localhost:5173
+PORT=5000
+```
 
-   Backend `.env`
+## Run Locally
 
-   ```bash
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secret_key
-   JWT_EXPIRE=7d
-   FRONTEND_URLS=http://localhost:5173
-   PORT=5000
-   ```
+1. Install frontend dependencies
 
-4. Run the app:
+```bash
+npm install
+```
 
-   ```bash
-   # backend
-   cd backend
-   npm run dev
+2. Install backend dependencies
 
-   # frontend
-   npm run dev
-   ```
+```bash
+cd backend
+npm install
+cd ..
+```
 
-## Notes
+3. Start backend
 
-- The project is ready for GitHub upload after removing local environment files.
-- For deployment, keep the frontend and backend environment values separate per host.
-- If you add a live demo later, place the URL here so it is easy to share on LinkedIn.
+```bash
+cd backend
+npm run dev
+```
+
+4. Start frontend (new terminal)
+
+```bash
+npm run dev
+```
+
+Frontend default: `http://localhost:5173`
+
+## Available Scripts
+
+Frontend (`package.json`)
+
+- `npm run dev` - start Vite dev server
+- `npm run build` - production build
+- `npm run preview` - preview production build
+- `npm run lint` - run ESLint
+
+Backend (`backend/package.json`)
+
+- `npm run dev` - start backend with nodemon
+- `npm start` - start backend with node
+- `npm run create-admin` - create admin user
+- `npm run seed` - seed sample data
+- `npm run download:images` - download product images
+
+## Security Notes
+
+- Do not commit `.env` files.
+- Rotate keys immediately if a secret is exposed.
+- Use different environment values for local, staging, and production.
+
+## Future Improvements
+
+- Payment flow hardening and webhook verification
+- Better test coverage (unit + integration)
+- CI pipeline for lint/build/test checks
+
+## License
+
+This project is for learning and portfolio use.
